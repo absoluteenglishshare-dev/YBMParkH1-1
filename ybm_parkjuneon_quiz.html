@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>ABSOLUTE 영어 | 공통영어1 YBM(박준언)</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Bebas+Neue&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<script>
+(function(){
+  var s=document.createElement('script');
+  s.src='https://code.responsivevoice.org/responsivevoice.js?key=FREE';
+  s.onerror=function(){window._rvFailed=true;};
+  document.head.appendChild(s);
+})();
+function speakEnglish(text){
+  if(typeof responsiveVoice!=='undefined'&&responsiveVoice.voiceSupport()){
+    responsiveVoice.speak(text,'UK English Female',{rate:.9});
+  }else if(window.speechSynthesis){
+    var u=new SpeechSynthesisUtterance(text);
+    u.lang='en-GB';u.rate=0.85;
+    speechSynthesis.cancel();speechSynthesis.speak(u);
+  }
+}
+</script>
+<style>
+:root{
+  --bg:#0c0c0f;--card:#1a1a24;--border:#2a2a3d;
+  --accent:#6366f1;--accent2:#8b5cf6;--gold:#f59e0b;
+  --green:#10b981;--red:#ef4444;--text:#f0f0f8;--muted:#6b7280;
+  --tag:#1e1e35;--syn:#22d3ee;--ant:#fb7185;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+body{background:var(--bg);color:var(--text);font-family:'Noto Sans KR',sans-serif;min-height:100vh;overflow-x:hidden;}
+.header{background:linear-gradient(135deg,#0a0a14,#16082a);border-bottom:1px solid var(--border);padding:12px 16px 10px;position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;}
+.brand{font-family:'Bebas Neue',sans-serif;font-size:19px;letter-spacing:3px;background:linear-gradient(90deg,#818cf8,#c084fc,#f59e0b);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.brand-sub{font-size:9px;color:var(--muted);letter-spacing:1px;margin-top:1px;}
+.school-tag{background:var(--tag);border:1px solid #3a3a5a;border-radius:8px;padding:4px 10px;font-size:10px;color:#a5b4fc;font-family:'Space Mono',monospace;}
+.screen{display:none;padding:20px 16px;max-width:600px;margin:0 auto;}
+.screen.active{display:block;animation:fadeUp .3s ease;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.home-hero{text-align:center;padding:24px 0 16px;}
+.home-title{font-size:22px;font-weight:900;line-height:1.3;margin-bottom:6px;}
+.home-title em{color:#818cf8;font-style:normal;}
+.home-desc{color:var(--muted);font-size:11px;line-height:1.7;}
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0;}
+.stat-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 8px;text-align:center;}
+.stat-num{font-family:'Space Mono',monospace;font-size:20px;color:#818cf8;font-weight:700;}
+.stat-label{font-size:9px;color:var(--muted);margin-top:2px;}
+.section-title{font-size:11px;font-weight:700;letter-spacing:2px;color:var(--muted);margin:18px 0 8px;text-transform:uppercase;}
+.lesson-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:12px;}
+.lesson-btn{background:var(--card);border:2px solid var(--border);border-radius:12px;padding:14px 12px;cursor:pointer;transition:all .2s;text-align:left;}
+.lesson-btn.selected{border-color:var(--accent);background:rgba(99,102,241,.12);}
+.lesson-btn:active{transform:scale(.97);}
+.lesson-num{font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--accent);letter-spacing:1px;}
+.lesson-name{font-size:10px;color:var(--muted);margin-top:2px;line-height:1.4;}
+.lesson-count{font-size:10px;color:#818cf8;margin-top:4px;font-family:'Space Mono',monospace;}
+.type-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px;}
+.type-btn{background:var(--card);border:2px solid var(--border);border-radius:12px;padding:14px 8px;cursor:pointer;transition:all .2s;text-align:center;}
+.type-btn.selected{border-color:var(--gold);background:rgba(245,158,11,.1);}
+.type-icon{font-size:20px;margin-bottom:4px;}
+.type-label{font-size:11px;font-weight:700;}
+.type-desc{font-size:9px;color:var(--muted);margin-top:2px;line-height:1.4;}
+.count-row{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap;}
+.count-btn{flex:1;min-width:60px;background:var(--card);border:2px solid var(--border);border-radius:10px;padding:10px 4px;cursor:pointer;font-family:'Space Mono',monospace;font-size:13px;color:var(--text);text-align:center;transition:all .2s;}
+.count-btn.selected{border-color:var(--syn);background:rgba(34,211,238,.1);color:var(--syn);}
+.start-btn{width:100%;background:linear-gradient(135deg,var(--accent),var(--accent2));border:none;border-radius:14px;padding:16px;color:#fff;font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:2px;cursor:pointer;transition:all .2s;}
+.start-btn:active{transform:scale(.98);opacity:.9;}
+.back-btn{background:none;border:none;color:var(--muted);font-size:13px;cursor:pointer;padding:4px 0;display:flex;align-items:center;gap:5px;margin-bottom:8px;font-family:'Noto Sans KR',sans-serif;}
+.back-btn svg{width:14px;height:14px;flex-shrink:0;}
+.quiz-header{display:flex;align-items:center;gap:10px;margin-bottom:14px;}
+.q-progress-wrap{flex:1;background:var(--border);border-radius:99px;height:6px;overflow:hidden;}
+.q-progress-bar{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:99px;transition:width .4s ease;}
+.q-counter{font-family:'Space Mono',monospace;font-size:11px;color:var(--muted);white-space:nowrap;}
+.q-score{font-family:'Space Mono',monospace;font-size:11px;color:var(--gold);white-space:nowrap;}
+.q-type-badge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:10px;font-weight:700;letter-spacing:1px;margin-bottom:10px;}
+.badge-A{background:rgba(99,102,241,.2);color:#818cf8;border:1px solid rgba(99,102,241,.4);}
+.badge-B{background:rgba(139,92,246,.2);color:#c084fc;border:1px solid rgba(139,92,246,.4);}
+.badge-C{background:rgba(245,158,11,.2);color:#f59e0b;border:1px solid rgba(245,158,11,.4);}
+.q-lesson-info{font-size:10px;color:var(--muted);margin-bottom:6px;}
+.q-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px 16px 18px;margin-bottom:14px;position:relative;}
+.q-word{font-family:'Space Mono',monospace;font-size:24px;color:var(--text);font-weight:700;line-height:1.3;word-break:break-all;}
+.q-hint{font-size:12px;color:var(--syn);margin-top:8px;font-weight:600;}
+.tts-btn{position:absolute;top:14px;right:14px;background:rgba(129,140,248,.15);border:1px solid rgba(129,140,248,.3);border-radius:8px;padding:6px 10px;cursor:pointer;font-size:16px;transition:all .2s;}
+.tts-btn:active{transform:scale(.9);}
+.choices{display:grid;gap:10px;}
+.choice-btn{background:var(--card);border:2px solid var(--border);border-radius:12px;padding:14px 16px;color:var(--text);font-size:13px;font-family:'Noto Sans KR',sans-serif;text-align:left;cursor:pointer;transition:all .18s;line-height:1.5;word-break:break-all;}
+.choice-btn:active{transform:scale(.98);}
+.choice-btn.correct{border-color:var(--green);background:rgba(16,185,129,.12);color:#34d399;}
+.choice-btn.wrong{border-color:var(--red);background:rgba(239,68,68,.1);color:#f87171;}
+.choice-btn.disabled{cursor:default;opacity:.6;}
+.choice-btn.reveal{border-color:var(--green);background:rgba(16,185,129,.08);}
+.feedback-box{border-radius:14px;padding:14px 16px;margin-bottom:14px;border:1px solid;animation:fadeUp .25s ease;}
+.feedback-box.correct{background:rgba(16,185,129,.08);border-color:rgba(16,185,129,.3);}
+.feedback-box.wrong{background:rgba(239,68,68,.07);border-color:rgba(239,68,68,.25);}
+.fb-status{font-size:13px;font-weight:700;margin-bottom:8px;}
+.fb-status.ok{color:var(--green);}
+.fb-status.no{color:var(--red);}
+.fb-row{display:flex;gap:6px;margin-bottom:4px;align-items:flex-start;flex-wrap:wrap;}
+.fb-label{font-size:10px;font-weight:700;padding:2px 7px;border-radius:6px;white-space:nowrap;flex-shrink:0;margin-top:1px;}
+.fb-label.kr{background:rgba(129,140,248,.2);color:#a5b4fc;}
+.fb-label.en{background:rgba(139,92,246,.2);color:#c084fc;}
+.fb-label.syn{background:rgba(34,211,238,.15);color:var(--syn);}
+.fb-label.ant{background:rgba(251,113,133,.15);color:var(--ant);}
+.fb-val{font-size:12px;color:var(--text);line-height:1.6;}
+.next-btn{width:100%;background:linear-gradient(135deg,#1e1e35,#2a1f45);border:1px solid var(--accent);border-radius:12px;padding:14px;color:#a5b4fc;font-family:'Bebas Neue',sans-serif;font-size:16px;letter-spacing:2px;cursor:pointer;transition:all .2s;margin-bottom:8px;}
+.next-btn:active{transform:scale(.98);}
+.result-hero{text-align:center;padding:30px 0 20px;}
+.result-score{font-family:'Bebas Neue',sans-serif;font-size:72px;color:var(--gold);line-height:1;}
+.result-total{font-size:13px;color:var(--muted);margin-top:4px;}
+.result-comment{font-size:16px;font-weight:700;margin-top:14px;}
+.result-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0 20px;}
+.result-stat{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px;text-align:center;}
+.result-stat .num{font-family:'Space Mono',monospace;font-size:22px;font-weight:700;}
+.result-stat .lbl{font-size:10px;color:var(--muted);margin-top:3px;}
+.result-stat.c .num{color:var(--green);}
+.result-stat.w .num{color:var(--red);}
+.result-stat.p .num{color:var(--gold);}
+.action-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.action-btn{border-radius:12px;padding:14px;cursor:pointer;font-family:'Bebas Neue',sans-serif;font-size:15px;letter-spacing:1.5px;text-align:center;transition:all .2s;border:none;}
+.action-btn.retry{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;}
+.action-btn.home{background:var(--card);border:1px solid var(--border);color:var(--text);}
+.action-btn:active{transform:scale(.97);}
+.wrong-list{margin-top:16px;}
+.wrong-item{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px 14px;margin-bottom:8px;}
+.wi-word{font-family:'Space Mono',monospace;font-size:14px;color:#c084fc;font-weight:700;}
+.wi-mean{font-size:12px;color:var(--muted);margin-top:2px;}
+</style>
+</head>
+<body>
+<header class="header">
+  <div>
+    <div class="brand">ABSOLUTE 영어</div>
+    <div class="brand-sub">단어 퀴즈 시스템</div>
+  </div>
+  <div class="school-tag">공통영어1 · YBM(박준언)</div>
+</header>
+<div id="screen-home" class="screen active">
+  <div class="home-hero">
+    <div class="home-title">YBM <em>(박준언)</em><br>공통영어1 단어퀴즈</div>
+    <div class="home-desc">2022 개정 | Lesson 1~4 | 유의어·반의어 포함</div>
+  </div>
+  <div class="stat-row">
+    <div class="stat-card"><div class="stat-num" id="total-count">0</div><div class="stat-label">총 단어</div></div>
+    <div class="stat-card"><div class="stat-num">4</div><div class="stat-label">Lesson</div></div>
+    <div class="stat-card"><div class="stat-num">A/B/C</div><div class="stat-label">퀴즈 타입</div></div>
+  </div>
+  <div class="section-title">📚 Lesson 선택 (복수 가능)</div>
+  <div class="lesson-grid" id="lesson-grid"></div>
+  <div class="section-title">🎯 퀴즈 타입</div>
+  <div class="type-grid">
+    <div class="type-btn selected" data-type="A" onclick="toggleType(this,'A')">
+      <div class="type-icon">🔤</div><div class="type-label">TYPE A</div>
+      <div class="type-desc">뜻 → 단어<br>한글 보고 영단어</div>
+    </div>
+    <div class="type-btn selected" data-type="B" onclick="toggleType(this,'B')">
+      <div class="type-icon">📖</div><div class="type-label">TYPE B</div>
+      <div class="type-desc">단어 → 뜻<br>영단어 보고 뜻</div>
+    </div>
+    <div class="type-btn selected" data-type="C" onclick="toggleType(this,'C')">
+      <div class="type-icon">🔗</div><div class="type-label">TYPE C</div>
+      <div class="type-desc">단어 → 유의어/반의어<br>영단어 대 영단어</div>
+    </div>
+  </div>
+  <div class="section-title">🔢 문제 수</div>
+  <div class="count-row">
+    <div class="count-btn selected" data-n="10" onclick="selectCount(this)">10</div>
+    <div class="count-btn" data-n="20" onclick="selectCount(this)">20</div>
+    <div class="count-btn" data-n="30" onclick="selectCount(this)">30</div>
+    <div class="count-btn" data-n="50" onclick="selectCount(this)">50</div>
+    <div class="count-btn" data-n="0" onclick="selectCount(this)">전체</div>
+  </div>
+  <button class="start-btn" onclick="startQuiz()">퀴즈 시작</button>
+</div>
+<div id="screen-quiz" class="screen">
+  <button class="back-btn" onclick="goHome()">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>처음으로
+  </button>
+  <div class="quiz-header">
+    <div class="q-progress-wrap"><div class="q-progress-bar" id="q-progress"></div></div>
+    <div class="q-counter" id="q-counter">1/10</div>
+    <div class="q-score" id="q-score-disp">0점</div>
+  </div>
+  <div class="q-lesson-info" id="q-lesson-info"></div>
+  <div id="q-type-badge"></div>
+  <div class="q-card">
+    <button class="tts-btn" id="tts-btn" onclick="speakWord()" style="display:none">🔊</button>
+    <div class="q-word" id="q-word"></div>
+    <div class="q-hint" id="q-hint"></div>
+  </div>
+  <div class="choices" id="choices"></div>
+  <div id="feedback-area"></div>
+  <button class="next-btn" id="next-btn" style="display:none" onclick="nextQuestion()">다음 →</button>
+</div>
+<div id="screen-result" class="screen">
+  <div class="result-hero">
+    <div class="result-score" id="r-score">0</div>
+    <div class="result-total" id="r-total">/ 0점</div>
+    <div class="result-comment" id="r-comment"></div>
+  </div>
+  <div class="result-grid">
+    <div class="result-stat c"><div class="num" id="r-correct">0</div><div class="lbl">정답</div></div>
+    <div class="result-stat w"><div class="num" id="r-wrong">0</div><div class="lbl">오답</div></div>
+    <div class="result-stat p"><div class="num" id="r-pct">0%</div><div class="lbl">정답률</div></div>
+  </div>
+  <div class="action-row">
+    <button class="action-btn retry" onclick="retryQuiz()">다시 풀기</button>
+    <button class="action-btn home" onclick="goHome()">처음으로</button>
+  </div>
+  <div class="wrong-list" id="wrong-list"></div>
+</div>
+<script>
+const WORDS=[
+{l:1,w:'enrich',m:'풍요롭게 하다',s:["enhance", "improve", "elevate"],a:["impoverish", "deplete", "diminish"]},
+{l:1,w:'channel',m:'채널',s:["medium", "platform", "network"],a:[]},
+{l:1,w:'podcast',m:'팟캐스트',s:["broadcast", "program", "show"],a:[]},
+{l:1,w:'host',m:'진행자',s:["presenter", "emcee", "anchor"],a:["guest", "audience"]},
+{l:1,w:'enormously',m:'엄청나게',s:["hugely", "tremendously", "vastly", "immensely"],a:["slightly", "barely", "minimally"]},
+{l:1,w:'useful',m:'유용한',s:["helpful", "practical", "beneficial"],a:["useless", "harmful", "impractical"]},
+{l:1,w:'journaling',m:'일기 쓰기',s:["diary writing", "recording", "logging"],a:[]},
+{l:1,w:'form',m:'형성하다',s:["create", "shape", "establish"],a:["destroy", "dissolve", "dismantle"]},
+{l:1,w:'episode',m:'에피소드',s:["segment", "installment", "chapter"],a:[]},
+{l:1,w:'teenage',m:'십대의',s:["adolescent", "juvenile", "youthful"],a:["adult", "mature"]},
+{l:1,w:'subscriber',m:'구독자',s:["follower", "member", "audience"],a:[]},
+{l:1,w:'ideally',m:'이상적으로',s:["perfectly", "optimally", "preferably"],a:["realistically", "practically"]},
+{l:1,w:'concept',m:'개념',s:["idea", "notion", "principle"],a:[]},
+{l:1,w:'simple',m:'간단한',s:["easy", "straightforward", "basic"],a:["complex", "complicated", "difficult"]},
+{l:1,w:'technique',m:'기법',s:["method", "approach", "skill"],a:[]},
+{l:1,w:'originally',m:'원래',s:["initially", "at first", "primarily"],a:["currently", "now", "later"]},
+{l:1,w:'develop',m:'개발하다',s:["create", "build", "advance"],a:["destroy", "regress", "decline"]},
+{l:1,w:'overcome',m:'극복하다',s:["surmount", "conquer", "get over"],a:["yield to", "submit to", "give in to"]},
+{l:1,w:'loss',m:'상실',s:["deprivation", "absence", "lack"],a:["gain", "acquisition", "achievement"]},
+{l:1,w:'creativity',m:'창의력',s:["originality", "imagination", "ingenuity"],a:["imitation", "conformity", "rigidity"]},
+{l:1,w:'rule',m:'규칙',s:["regulation", "guideline", "law"],a:[]},
+{l:1,w:'cleanse',m:'깨끗이 하다',s:["purify", "clean", "wash"],a:["contaminate", "pollute", "dirty"]},
+{l:1,w:'private',m:'비공개인',s:["closed", "undisclosed", "confidential"],a:["public", "open", "disclosed"]},
+{l:1,w:'honestly',m:'솔직하게',s:["sincerely", "frankly", "truthfully"],a:["dishonestly", "deceptively"]},
+{l:1,w:'share',m:'공유하다',s:["communicate", "exchange", "distribute"],a:["withhold", "keep", "conceal"]},
+{l:1,w:'complaint',m:'불평',s:["grievance", "objection", "criticism"],a:["compliment", "praise", "approval"]},
+{l:1,w:'recipe',m:'조리법',s:["formula", "method", "instructions"],a:[]},
+{l:1,w:'reach',m:'도달하다',s:["attain", "achieve", "get to"],a:["fall short", "miss", "fail to reach"]},
+{l:1,w:'productive',m:'생산적인',s:["effective", "creative", "fruitful"],a:["unproductive", "fruitless", "wasteful"]},
+{l:1,w:'random',m:'임의의',s:["arbitrary", "unplanned", "haphazard"],a:["planned", "deliberate", "intentional"]},
+{l:1,w:'slight',m:'약간의',s:["minor", "trivial", "small"],a:["major", "significant", "serious"]},
+{l:1,w:'assignment',m:'과제',s:["homework", "project", "task"],a:[]},
+{l:1,w:'normally',m:'보통',s:["usually", "ordinarily", "commonly"],a:["abnormally", "exceptionally", "rarely"]},
+{l:1,w:'task',m:'과업',s:["job", "duty", "mission"],a:[]},
+{l:1,w:'come up with',m:'생각해 내다',s:["devise", "invent", "hit upon"],a:[]},
+{l:1,w:'purpose',m:'목적',s:["goal", "aim", "objective"],a:[]},
+{l:1,w:'concentrate',m:'집중하다',s:["focus", "pay attention", "attend"],a:["distract", "scatter", "lose focus"]},
+{l:1,w:'daily',m:'매일의',s:["everyday", "routine", "regular"],a:["occasional", "rare", "infrequent"]},
+{l:1,w:'stick to',m:'고수하다',s:["adhere to", "hold onto", "cling to"],a:["abandon", "give up", "deviate from"]},
+{l:1,w:'relieve',m:'완화하다',s:["alleviate", "mitigate", "soothe"],a:["worsen", "intensify", "aggravate"]},
+{l:1,w:'emotional',m:'감정적인',s:["sentimental", "heartfelt", "passionate"],a:["rational", "logical", "unemotional"]},
+{l:1,w:'tension',m:'긴장',s:["stress", "anxiety", "strain"],a:["relaxation", "calm", "ease"]},
+{l:1,w:'inner',m:'내면적인',s:["internal", "interior", "inward"],a:["outer", "external", "outward"]},
+{l:1,w:'peace',m:'평화',s:["calm", "harmony", "tranquility"],a:["conflict", "war", "tension"]},
+{l:1,w:'improve',m:'향상시키다',s:["enhance", "better", "upgrade"],a:["worsen", "decline", "deteriorate"]},
+{l:1,w:'performance',m:'수행',s:["achievement", "execution", "accomplishment"],a:[]},
+{l:1,w:'challenging',m:'도전적인',s:["tough", "difficult", "demanding"],a:["easy", "simple", "effortless"]},
+{l:1,w:'values',m:'가치관',s:["principles", "beliefs", "standards"],a:[]},
+{l:1,w:'passion',m:'열정',s:["enthusiasm", "eagerness", "drive"],a:["indifference", "apathy", "boredom"]},
+{l:1,w:'talent',m:'재능',s:["ability", "gift", "aptitude"],a:["inability", "incompetence", "weakness"]},
+{l:1,w:'vague',m:'막연한',s:["ambiguous", "obscure", "uncertain"],a:["specific", "clear", "precise"]},
+{l:1,w:'successful',m:'성공적인',s:["accomplished", "thriving", "effective"],a:["unsuccessful", "failed", "ineffective"]},
+{l:1,w:'publish',m:'발간하다',s:["release", "issue", "print"],a:["suppress", "withhold", "ban"]},
+{l:1,w:'drive',m:'투지',s:["motivation", "determination", "ambition"],a:["apathy", "laziness", "indifference"]},
+{l:1,w:'achieve',m:'성취하다',s:["accomplish", "attain", "fulfill"],a:["fail", "miss", "fall short"]},
+{l:1,w:'aim',m:'목표',s:["purpose", "goal", "objective"],a:[]},
+{l:1,w:'explore',m:'탐색하다',s:["investigate", "examine", "probe"],a:["ignore", "overlook", "avoid"]},
+{l:1,w:'ultimate',m:'궁극적인',s:["final", "conclusive", "eventual"],a:["initial", "preliminary", "first"]},
+{l:1,w:'calm',m:'진정시키다',s:["soothe", "pacify", "appease"],a:["agitate", "disturb", "upset"]},
+{l:1,w:'track',m:'추적하다',s:["follow", "trace", "pursue"],a:["lose", "ignore", "overlook"]},
+{l:1,w:'progress',m:'진행',s:["development", "advancement", "growth"],a:["regression", "decline", "setback"]},
+{l:1,w:'flexible',m:'융통성 있는',s:["adaptable", "adjustable", "open-minded"],a:["inflexible", "stubborn", "rigid"]},
+{l:2,w:'experiment',m:'실험',s:["test", "trial", "study"],a:[]},
+{l:2,w:'perform',m:'수행하다',s:["carry out", "conduct", "execute"],a:["fail", "neglect", "skip"]},
+{l:2,w:'react',m:'반응하다',s:["respond", "reply", "answer"],a:["ignore", "be indifferent"]},
+{l:2,w:'treat',m:'대하다',s:["handle", "deal with", "behave toward"],a:[]},
+{l:2,w:'lecture',m:'강의',s:["talk", "speech", "presentation"],a:[]},
+{l:2,w:'curious',m:'궁금한',s:["inquisitive", "eager", "interested"],a:["indifferent", "uninterested", "apathetic"]},
+{l:2,w:'produce',m:'만들다',s:["create", "generate", "manufacture"],a:["consume", "destroy", "waste"]},
+{l:2,w:'communication',m:'의사소통',s:["dialogue", "exchange", "interaction"],a:["silence", "isolation", "miscommunication"]},
+{l:2,w:'cover',m:'다루다',s:["deal with", "include", "address"],a:[]},
+{l:2,w:'registration',m:'등록',s:["enrollment", "signing up", "application"],a:[]},
+{l:2,w:'wonder',m:'궁금해하다',s:["question", "ponder", "be curious about"],a:[]},
+{l:2,w:'suggestion',m:'제안',s:["recommendation", "proposal", "advice"],a:[]},
+{l:2,w:'mention',m:'언급하다',s:["refer to", "cite", "note"],a:["omit", "ignore", "overlook"]},
+{l:2,w:'express',m:'표현하다',s:["convey", "communicate", "articulate"],a:["suppress", "conceal", "hide"]},
+{l:2,w:'emotion',m:'감정',s:["feeling", "sentiment", "mood"],a:[]},
+{l:2,w:'maintain',m:'유지하다',s:["keep", "preserve", "sustain"],a:["abandon", "neglect", "drop"]},
+{l:2,w:'detect',m:'감지하다',s:["perceive", "spot", "notice"],a:["miss", "overlook", "ignore"]},
+{l:2,w:'predator',m:'포식자',s:["hunter", "aggressor"],a:["prey", "victim"]},
+{l:2,w:'mind',m:'마음',s:["intellect", "thought", "consciousness"],a:[]},
+{l:2,w:'poison',m:'독',s:["toxin", "venom", "contaminant"],a:["antidote", "cure", "remedy"]},
+{l:2,w:'pointed',m:'뾰족한',s:["sharp", "tapered", "acute"],a:["blunt", "dull", "rounded"]},
+{l:2,w:'stretch',m:'늘어나다',s:["extend", "expand", "elongate"],a:["shrink", "contract", "compress"]},
+{l:2,w:'dislike',m:'반감',s:["disgust", "hatred", "aversion"],a:["liking", "fondness", "affection"]},
+{l:2,w:'horror',m:'공포',s:["terror", "fear", "dread"],a:["delight", "joy", "comfort"]},
+{l:2,w:'evil',m:'사악한',s:["wicked", "sinister", "malicious"],a:["good", "virtuous", "kind"]},
+{l:2,w:'creature',m:'생명체',s:["being", "organism", "animal"],a:[]},
+{l:2,w:'tale',m:'이야기',s:["story", "narrative", "legend"],a:[]},
+{l:2,w:'enormous',m:'거대한',s:["huge", "massive", "immense"],a:["tiny", "small", "miniature"]},
+{l:2,w:'feature',m:'특징',s:["characteristic", "quality", "attribute"],a:[]},
+{l:2,w:'share',m:'공유하다',s:["distribute", "exchange", "spread"],a:["withhold", "keep", "hoard"]},
+{l:2,w:'meaningful',m:'의미 있는',s:["significant", "purposeful", "worthwhile"],a:["meaningless", "trivial", "pointless"]},
+{l:2,w:'similarity',m:'유사점',s:["resemblance", "likeness", "parallel"],a:["difference", "contrast", "distinction"]},
+{l:2,w:'intelligence',m:'지능',s:["intellect", "wisdom", "cognitive ability"],a:["stupidity", "ignorance"]},
+{l:2,w:'evidence',m:'증거',s:["proof", "indication", "sign"],a:[]},
+{l:2,w:'camouflage',m:'위장하다',s:["disguise", "conceal", "mask"],a:["reveal", "expose", "uncover"]},
+{l:2,w:'diversity',m:'다양성',s:["variety", "range", "assortment"],a:["uniformity", "sameness", "homogeneity"]},
+{l:2,w:'utilize',m:'활용하다',s:["use", "employ", "make use of"],a:["waste", "ignore", "neglect"]},
+{l:2,w:'avoid',m:'피하다',s:["evade", "escape", "shun"],a:["confront", "face", "approach"]},
+{l:2,w:'detection',m:'발견',s:["discovery", "uncovering", "identification"],a:["concealment", "hiding"]},
+{l:2,w:'prey',m:'먹이',s:["victim", "target", "quarry"],a:["predator", "hunter"]},
+{l:2,w:'encounter',m:'마주하다',s:["meet", "come across", "run into"],a:["avoid", "miss", "escape"]},
+{l:2,w:'gain',m:'얻다',s:["obtain", "acquire", "earn"],a:["lose", "forfeit", "give up"]},
+{l:2,w:'sufficient',m:'충분한',s:["enough", "adequate", "ample"],a:["insufficient", "inadequate", "lacking"]},
+{l:2,w:'knowledge',m:'지식',s:["understanding", "information", "expertise"],a:["ignorance", "unawareness"]},
+{l:2,w:'apply',m:'적용하다',s:["use", "employ", "implement"],a:[]},
+{l:2,w:'survive',m:'생존하다',s:["endure", "persist", "live on"],a:["perish", "die", "succumb"]},
+{l:2,w:'acquire',m:'습득하다',s:["obtain", "get", "attain"],a:["lose", "give up", "relinquish"]},
+{l:2,w:'particular',m:'특정한',s:["specific", "certain", "distinct"],a:["general", "universal", "common"]},
+{l:2,w:'impressive',m:'인상적인',s:["remarkable", "striking", "memorable"],a:["unimpressive", "unremarkable", "ordinary"]},
+{l:2,w:'collect',m:'수집하다',s:["gather", "accumulate", "assemble"],a:["scatter", "distribute", "discard"]},
+{l:2,w:'shelter',m:'은신처',s:["refuge", "haven", "protection"],a:[]},
+{l:2,w:'behavior',m:'행동',s:["conduct", "action", "manner"],a:[]},
+{l:2,w:'expand',m:'확장되다',s:["grow", "extend", "widen"],a:["shrink", "contract", "narrow"]},
+{l:2,w:'rapid',m:'빠른',s:["quick", "fast", "swift"],a:["slow", "gradual", "sluggish"]},
+{l:2,w:'solve',m:'해결하다',s:["resolve", "fix", "address"],a:["create", "worsen", "complicate"]},
+{l:2,w:'deny',m:'부인하다',s:["refute", "reject", "contradict"],a:["acknowledge", "admit", "accept"]},
+{l:2,w:'intelligent',m:'지능이 있는',s:["smart", "clever", "brilliant"],a:["unintelligent", "dull", "ignorant"]},
+{l:2,w:'acknowledge',m:'인정하다',s:["admit", "accept", "recognize"],a:["deny", "reject", "refuse"]},
+{l:2,w:'assume',m:'가정하다',s:["presume", "suppose", "take for granted"],a:["know", "prove", "verify"]},
+{l:2,w:'complex',m:'복잡한',s:["complicated", "intricate", "elaborate"],a:["simple", "straightforward", "easy"]},
+{l:3,w:'diversity',m:'다양성',s:["variety", "range", "assortment"],a:["uniformity", "sameness", "homogeneity"]},
+{l:3,w:'reflect',m:'반영하다',s:["show", "express", "represent"],a:["hide", "conceal", "misrepresent"]},
+{l:3,w:'persuade',m:'설득하다',s:["convince", "influence", "sway"],a:["discourage", "dissuade", "deter"]},
+{l:3,w:'unique',m:'독특한',s:["distinctive", "individual", "singular"],a:["common", "ordinary", "typical"]},
+{l:3,w:'misunderstanding',m:'오해',s:["confusion", "misconception", "mix-up"],a:["understanding", "clarity", "comprehension"]},
+{l:3,w:'highlight',m:'강조하다',s:["emphasize", "stress", "underline"],a:["downplay", "minimize", "ignore"]},
+{l:3,w:'extensive',m:'광범위한',s:["wide", "broad", "comprehensive"],a:["narrow", "limited", "restricted"]},
+{l:3,w:'individual',m:'개인',s:["person", "single", "independent"],a:["group", "collective", "community"]},
+{l:3,w:'demand',m:'수요',s:["need", "requirement", "request"],a:["supply", "provision", "offer"]},
+{l:3,w:'critical',m:'중요한',s:["crucial", "essential", "vital"],a:["unimportant", "minor", "trivial"]},
+{l:3,w:'era',m:'시대',s:["age", "period", "epoch"],a:[]},
+{l:3,w:'vast',m:'방대한',s:["huge", "enormous", "immense"],a:["tiny", "small", "limited"]},
+{l:3,w:'influence',m:'영향력',s:["impact", "effect", "power"],a:[]},
+{l:3,w:'emerge',m:'나타나다',s:["appear", "arise", "come up"],a:["disappear", "vanish", "fade"]},
+{l:3,w:'standard',m:'표준의',s:["normal", "conventional", "typical"],a:["unusual", "exceptional", "nonstandard"]},
+{l:3,w:'variation',m:'변형',s:["modification", "alteration", "adaptation"],a:["sameness", "uniformity", "constancy"]},
+{l:3,w:'evolve',m:'진화하다',s:["develop", "progress", "advance"],a:["regress", "decline", "stagnate"]},
+{l:3,w:'adopt',m:'채택하다',s:["accept", "embrace", "take on"],a:["reject", "abandon", "refuse"]},
+{l:3,w:'specific',m:'특정한',s:["particular", "exact", "precise"],a:["general", "vague", "broad"]},
+{l:3,w:'accurately',m:'정확하게',s:["precisely", "exactly", "correctly"],a:["inaccurately", "imprecisely", "wrongly"]},
+{l:3,w:'context',m:'맥락',s:["setting", "background", "circumstance"],a:[]},
+{l:3,w:'expression',m:'표현',s:["phrase", "term", "statement"],a:[]},
+{l:3,w:'noticeable',m:'눈에 띄는',s:["obvious", "apparent", "striking"],a:["unnoticeable", "subtle", "invisible"]},
+{l:3,w:'coin',m:'신조어를 만들다',s:["invent", "create", "devise"],a:[]},
+{l:3,w:'opposite',m:'정반대',s:["contrary", "reverse", "contrast"],a:["same", "identical", "similar"]},
+{l:3,w:'postpone',m:'연기하다',s:["delay", "defer", "put off"],a:["advance", "bring forward", "proceed"]},
+{l:3,w:'translation',m:'번역',s:["interpretation", "rendering", "conversion"],a:[]},
+{l:3,w:'avoid',m:'피하다',s:["evade", "escape", "shun"],a:["confront", "face", "approach"]},
+{l:3,w:'trap',m:'가두다',s:["catch", "confine", "ensnare"],a:["free", "release", "liberate"]},
+{l:3,w:'evolution',m:'변화',s:["transformation", "development", "change"],a:["stagnation", "regression"]},
+{l:3,w:'gain',m:'얻다',s:["obtain", "acquire", "earn"],a:["lose", "forfeit", "give up"]},
+{l:3,w:'expansion',m:'확장',s:["growth", "extension", "enlargement"],a:["contraction", "reduction", "shrinkage"]},
+{l:3,w:'incorporate',m:'포함하다',s:["include", "integrate", "contain"],a:["exclude", "remove", "omit"]},
+{l:3,w:'borrow',m:'차용하다',s:["adopt", "take", "use"],a:["lend", "give", "return"]},
+{l:3,w:'worldwide',m:'세계적인',s:["global", "international", "universal"],a:["local", "regional", "national"]},
+{l:3,w:'spread',m:'확산하다',s:["expand", "disseminate", "propagate"],a:["contain", "limit", "restrict"]},
+{l:3,w:'embrace',m:'포용하다',s:["accept", "welcome", "support"],a:["reject", "refuse", "oppose"]},
+{l:3,w:'prejudice',m:'편견',s:["bias", "preconception", "discrimination"],a:["open-mindedness", "fairness", "impartiality"]},
+{l:3,w:'stereotype',m:'고정관념',s:["generalization", "cliché", "preconception"],a:["individuality", "uniqueness"]},
+{l:3,w:'essential',m:'핵심적인',s:["vital", "necessary", "fundamental"],a:["unnecessary", "unimportant", "optional"]},
+{l:3,w:'recognize',m:'인정하다',s:["acknowledge", "accept", "admit"],a:["deny", "reject", "ignore"]},
+{l:3,w:'identity',m:'정체성',s:["individuality", "self", "character"],a:[]},
+{l:3,w:'convention',m:'관행',s:["custom", "tradition", "practice"],a:["innovation", "change", "deviation"]},
+{l:3,w:'capture',m:'포착하다',s:["reflect", "express", "represent"],a:["miss", "lose", "overlook"]},
+{l:3,w:'currency',m:'통용',s:["circulation", "popularity", "widespread use"],a:[]},
+{l:3,w:'deepen',m:'깊게 만들다',s:["intensify", "strengthen", "enhance"],a:["weaken", "reduce", "lessen"]},
+{l:3,w:'accordingly',m:'그에 따라',s:["therefore", "thus", "as a result"],a:[]},
+{l:3,w:'broaden',m:'넓히다',s:["expand", "widen", "extend"],a:["narrow", "limit", "restrict"]},
+{l:3,w:'goal',m:'목적',s:["purpose", "aim", "objective"],a:[]},
+{l:3,w:'dictate',m:'규정하다',s:["prescribe", "determine", "control"],a:[]},
+{l:4,w:'artificial',m:'인공의',s:["man-made", "synthetic", "simulated"],a:["natural", "genuine", "organic"]},
+{l:4,w:'contemporary',m:'현대의',s:["modern", "current", "present-day"],a:["ancient", "historical", "old"]},
+{l:4,w:'expert',m:'전문가',s:["specialist", "authority", "professional"],a:["amateur", "layman", "novice"]},
+{l:4,w:'gather',m:'모이다',s:["assemble", "congregate", "come together"],a:["scatter", "disperse", "separate"]},
+{l:4,w:'vivid',m:'생생한',s:["bright", "intense", "striking"],a:["dull", "faint", "vague"]},
+{l:4,w:'confirm',m:'확정하다',s:["verify", "authenticate", "validate"],a:["deny", "refute", "contradict"]},
+{l:4,w:'genuine',m:'진짜의',s:["authentic", "real", "true"],a:["fake", "false", "counterfeit"]},
+{l:4,w:'extraordinary',m:'비범한',s:["remarkable", "exceptional", "outstanding"],a:["ordinary", "mediocre", "common"]},
+{l:4,w:'announce',m:'발표하다',s:["declare", "proclaim", "reveal"],a:["conceal", "hide", "suppress"]},
+{l:4,w:'protest',m:'항의하다',s:["object", "oppose", "demonstrate"],a:["accept", "agree", "support"]},
+{l:4,w:'evidence',m:'증거',s:["proof", "indication", "sign"],a:[]},
+{l:4,w:'imitate',m:'모방하다',s:["copy", "mimic", "replicate"],a:["originate", "create", "innovate"]},
+{l:4,w:'typical',m:'전형적인',s:["classic", "representative", "standard"],a:["unusual", "exceptional", "atypical"]},
+{l:4,w:'characteristic',m:'특징',s:["quality", "property", "attribute"],a:[]},
+{l:4,w:'examine',m:'조사하다',s:["investigate", "inspect", "analyze"],a:["overlook", "ignore", "neglect"]},
+{l:4,w:'provoke',m:'유발하다',s:["trigger", "spark", "cause"],a:["prevent", "suppress", "discourage"]},
+{l:4,w:'generate',m:'생성하다',s:["produce", "create", "make"],a:["destroy", "consume", "eliminate"]},
+{l:4,w:'eventually',m:'결국',s:["finally", "ultimately", "in the end"],a:["immediately", "instantly", "right away"]},
+{l:4,w:'algorithm',m:'알고리즘',s:["procedure", "formula", "method"],a:[]},
+{l:4,w:'imitation',m:'모방',s:["copy", "mimicry", "reproduction"],a:["original", "creation", "innovation"]},
+{l:4,w:'oppose',m:'반대하다',s:["object to", "be against", "resist"],a:["support", "favor", "agree with"]},
+{l:4,w:'insist',m:'주장하다',s:["maintain", "assert", "claim"],a:["deny", "reject", "abandon"]},
+{l:4,w:'creativity',m:'창의성',s:["imagination", "originality", "ingenuity"],a:["imitation", "conformity"]},
+{l:4,w:'distinguish',m:'구별하다',s:["differentiate", "discern", "tell apart"],a:["confuse", "equate", "mix up"]},
+{l:4,w:'distinct',m:'뚜렷한',s:["clear", "obvious", "apparent"],a:["vague", "ambiguous", "obscure"]},
+{l:4,w:'numerous',m:'다수의',s:["many", "countless", "abundant"],a:["few", "scarce", "rare"]},
+{l:4,w:'mimic',m:'흉내를 내다',s:["copy", "imitate", "replicate"],a:["create", "originate", "innovate"]},
+{l:4,w:'ethical',m:'윤리적인',s:["moral", "principled", "righteous"],a:["unethical", "immoral", "corrupt"]},
+{l:4,w:'impressive',m:'인상적인',s:["remarkable", "striking", "memorable"],a:["unimpressive", "mediocre", "ordinary"]},
+{l:4,w:'moving',m:'감동적인',s:["touching", "affecting", "emotional"],a:["unmoved", "cold", "indifferent"]},
+{l:4,w:'valid',m:'유효한',s:["legitimate", "justified", "sound"],a:["invalid", "unsound", "unjustified"]},
+{l:4,w:'inspiration',m:'영감',s:["motivation", "creativity", "stimulus"],a:["discouragement", "boredom"]},
+{l:4,w:'challenge',m:'이의를 제기하다',s:["contest", "dispute", "question"],a:["accept", "agree", "support"]},
+{l:4,w:'contemporary',m:'현대의',s:["modern", "present-day", "current"],a:["old", "ancient", "historical"]},
+{l:4,w:'artificial intelligence',m:'인공 지능',s:["AI", "machine intelligence", "automated reasoning"],a:["human intelligence", "natural intelligence"]},
+{l:4,w:'portrait',m:'초상화',s:["painting", "picture", "likeness"],a:[]},
+{l:4,w:'scene',m:'업계',s:["world", "field", "domain"],a:[]},
+{l:4,w:'represent',m:'대표하다',s:["stand for", "symbolize", "depict"],a:["misrepresent", "distort"]},
+{l:4,w:'copyright',m:'저작권',s:["intellectual property", "rights", "ownership"],a:[]},
+{l:4,w:'source',m:'원천',s:["origin", "root", "basis"],a:[]},
+{l:4,w:'arrange',m:'마련하다',s:["organize", "plan", "prepare"],a:["disorganize", "neglect", "cancel"]},
+{l:4,w:'undertake',m:'착수하다',s:["take on", "begin", "commence"],a:["abandon", "give up", "quit"]},
+{l:4,w:'fund',m:'자금을 대다',s:["finance", "support", "sponsor"],a:[]},
+{l:4,w:'regard',m:'간주하다',s:["see as", "view as", "consider"],a:[]}
+];
+let selectedLessons=[1,2,3,4],selectedTypes=['A','B','C'],quizCount=10;
+let quizQueue=[],qIdx=0,score=0,correctCnt=0,wrongCnt=0,wrongWords=[];
+let currentQ=null,answered=false;
+
+function shuffle(arr){const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+function init(){
+  document.getElementById('total-count').textContent=WORDS.length;
+  const meta=[
+    {n:1,name:"Journaling & Self-Discovery"},
+    {n:2,name:"Animals & Intelligence"},
+    {n:3,name:"Language & Diversity"},
+    {n:4,name:"AI & Art"}
+  ];
+  const grid=document.getElementById('lesson-grid');
+  meta.forEach(lm=>{
+    const cnt=WORDS.filter(w=>w.l===lm.n).length;
+    const btn=document.createElement('div');
+    btn.className='lesson-btn selected';
+    btn.onclick=()=>toggleLesson(btn,lm.n);
+    btn.innerHTML=`<div class="lesson-num">LESSON ${lm.n}</div><div class="lesson-name">${lm.name}</div><div class="lesson-count">${cnt} words</div>`;
+    grid.appendChild(btn);
+  });
+}
+function toggleLesson(el,n){
+  if(selectedLessons.includes(n)){if(selectedLessons.length===1)return;selectedLessons=selectedLessons.filter(x=>x!==n);el.classList.remove('selected');}
+  else{selectedLessons.push(n);el.classList.add('selected');}
+}
+function toggleType(el,t){
+  if(selectedTypes.includes(t)){if(selectedTypes.length===1)return;selectedTypes=selectedTypes.filter(x=>x!==t);el.classList.remove('selected');}
+  else{selectedTypes.push(t);el.classList.add('selected');}
+}
+function selectCount(el){
+  document.querySelectorAll('.count-btn').forEach(b=>b.classList.remove('selected'));
+  el.classList.add('selected');quizCount=parseInt(el.dataset.n);
+}
+function buildQueue(){
+  const pool=WORDS.filter(w=>selectedLessons.includes(w.l));
+  if(!pool.length)return[];
+  const shuffled=shuffle(pool);
+  const limit=quizCount===0?shuffled.length:Math.min(quizCount,shuffled.length);
+  return shuffled.slice(0,limit).map(w=>{
+    let avail=[...selectedTypes];
+    if(avail.includes('C')&&w.s.length===0&&w.a.length===0)avail=avail.filter(t=>t!=='C');
+    if(!avail.length)avail=['B'];
+    return{word:w,type:avail[Math.floor(Math.random()*avail.length)]};
+  });
+}
+function startQuiz(){
+  quizQueue=buildQueue();
+  if(!quizQueue.length)return;
+  qIdx=0;score=0;correctCnt=0;wrongCnt=0;wrongWords=[];
+  showScreen('quiz');renderQuestion();
+}
+function setBadge(cls,lbl){
+  document.getElementById('q-type-badge').innerHTML=`<span class="q-type-badge ${cls}">${lbl}</span>`;
+}
+function renderChoices(opts,correct,w){
+  const ce=document.getElementById('choices');
+  ce.innerHTML='';
+  shuffle(opts).forEach(c=>{
+    const btn=document.createElement('button');
+    btn.className='choice-btn';btn.textContent=c;
+    btn.onclick=()=>selectAnswer(btn,c,correct,w);
+    ce.appendChild(btn);
+  });
+}
+function renderQuestion(){
+  if(qIdx>=quizQueue.length){showResult();return;}
+  answered=false;
+  currentQ=quizQueue[qIdx];
+  const{word:w,type}=currentQ;
+  const pool=WORDS.filter(x=>selectedLessons.includes(x.l));
+  document.getElementById('q-progress').style.width=(qIdx/quizQueue.length*100)+'%';
+  document.getElementById('q-counter').textContent=`${qIdx+1}/${quizQueue.length}`;
+  document.getElementById('q-score-disp').textContent=`${score}점`;
+  document.getElementById('q-lesson-info').textContent=`Lesson ${w.l}`;
+  document.getElementById('feedback-area').innerHTML='';
+  document.getElementById('next-btn').style.display='none';
+
+  if(type==='A'){
+    setBadge('badge-A','TYPE A · 뜻→단어');
+    document.getElementById('q-word').textContent=w.m;
+    document.getElementById('q-hint').textContent='';
+    document.getElementById('tts-btn').style.display='none';
+    currentQ.correctAns=w.w;currentQ.ttsWord=null;
+    const others=shuffle(pool.filter(x=>x.w!==w.w)).slice(0,3).map(x=>x.w);
+    renderChoices([w.w,...others],w.w,w);
+  }else if(type==='B'){
+    setBadge('badge-B','TYPE B · 단어→뜻');
+    document.getElementById('q-word').textContent=w.w;
+    document.getElementById('q-hint').textContent='';
+    document.getElementById('tts-btn').style.display='block';
+    currentQ.correctAns=w.m;currentQ.ttsWord=w.w;
+    const others=shuffle(pool.filter(x=>x.w!==w.w)).slice(0,3).map(x=>x.m);
+    renderChoices([w.m,...others],w.m,w);
+  }else{
+    const hasSyn=w.s.length>0,hasAnt=w.a.length>0;
+    let kind;
+    if(hasSyn&&hasAnt)kind=Math.random()<.5?'syn':'ant';
+    else if(hasSyn)kind='syn';
+    else kind='ant';
+    const pool2=kind==='syn'?w.s:w.a;
+    const correct=pool2[Math.floor(Math.random()*pool2.length)];
+    setBadge('badge-C','TYPE C · 유의어/반의어 찾기');
+    document.getElementById('q-word').textContent=w.w;
+    document.getElementById('q-hint').textContent=kind==='syn'?'이 단어의 유의어는?':'이 단어의 반의어는?';
+    document.getElementById('tts-btn').style.display='block';
+    currentQ.correctAns=correct;currentQ.ttsWord=w.w;
+    const allOther=[];
+    pool.forEach(x=>{
+      if(x.w===w.w)return;
+      x.s.forEach(s=>{if(s!==correct)allOther.push(s);});
+      x.a.forEach(a=>{if(a!==correct)allOther.push(a);});
+    });
+    const wrong=shuffle([...new Set(allOther)]).slice(0,3);
+    renderChoices([correct,...wrong],correct,w);
+  }
+}
+function speakWord(){if(currentQ?.ttsWord)speakEnglish(currentQ.ttsWord);}
+function selectAnswer(btn,chosen,correct,w){
+  if(answered)return;answered=true;
+  document.querySelectorAll('.choice-btn').forEach(b=>{
+    b.classList.add('disabled');b.onclick=null;
+    if(b.textContent===correct)b.classList.add('reveal');
+  });
+  const ok=chosen===correct;
+  if(ok){btn.classList.add('correct');btn.classList.remove('reveal');score+=10;correctCnt++;}
+  else{btn.classList.add('wrong');wrongCnt++;wrongWords.push(w);}
+  const syn=w.s.length?w.s.join(', '):'-';
+  const ant=w.a.length?w.a.join(', '):'-';
+  document.getElementById('feedback-area').innerHTML=`
+  <div class="feedback-box ${ok?'correct':'wrong'}">
+    <div class="fb-status ${ok?'ok':'no'}">${ok?'✅ 정답입니다!':'❌ 오답입니다'}</div>
+    <div class="fb-row"><span class="fb-label kr">한글뜻</span><span class="fb-val">${w.m}</span></div>
+    <div class="fb-row"><span class="fb-label en">영단어</span><span class="fb-val">${w.w}</span></div>
+    <div class="fb-row"><span class="fb-label syn">유의어</span><span class="fb-val">${syn}</span></div>
+    <div class="fb-row"><span class="fb-label ant">반의어</span><span class="fb-val">${ant}</span></div>
+  </div>`;
+  document.getElementById('next-btn').style.display='block';
+  document.getElementById('q-score-disp').textContent=`${score}점`;
+}
+function nextQuestion(){qIdx++;renderQuestion();}
+function showResult(){
+  showScreen('result');
+  const total=quizQueue.length,pct=Math.round(correctCnt/total*100);
+  document.getElementById('r-score').textContent=score;
+  document.getElementById('r-total').textContent=`/ ${total*10}점 만점`;
+  document.getElementById('r-correct').textContent=correctCnt;
+  document.getElementById('r-wrong').textContent=wrongCnt;
+  document.getElementById('r-pct').textContent=pct+'%';
+  const comments=[[90,'🏆 완벽해요! 최고입니다!'],[70,'👍 잘했어요! 조금만 더!'],[50,'📚 절반 이상! 계속 도전하세요!'],[0,'💪 다시 도전해 보세요!']];
+  document.getElementById('r-comment').textContent=comments.find(([t])=>pct>=t)[1];
+  const seen=new Set();
+  document.getElementById('wrong-list').innerHTML=wrongWords.length
+    ?`<div class="section-title">❌ 틀린 단어 목록</div>`+wrongWords.filter(w=>{if(seen.has(w.w))return false;seen.add(w.w);return true;}).map(w=>`<div class="wrong-item"><div class="wi-word">${w.w}</div><div class="wi-mean">${w.m}</div></div>`).join('')
+    :'';
+}
+function retryQuiz(){startQuiz();}
+function goHome(){showScreen('home');}
+function showScreen(n){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById('screen-'+n).classList.add('active');}
+init();
+</script>
+</body>
+</html>
